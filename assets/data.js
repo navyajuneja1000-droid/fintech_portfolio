@@ -32,12 +32,12 @@ window.NJ = {
 
   /* ---------- headline KPIs (overview tiles) ---------- */
   kpis: [
-    { v: "₹8 Cr", l: "saved a year from acquiring-bank allocation and routing", p: "result", c: "pp-routing", spark: [3,4,4,5,6,6,7,8] },
-    { v: "+4 pp", l: "travel payment success, from A/B tested routes", p: "result", c: "pp-routing", spark: [2,2,3,3,4,5,5,6] },
-    { v: "₹15+ Cr", l: "recovered through historical reconciliation", p: "result", c: "pp-recon", spark: [1,3,4,6,8,10,13,15] },
-    { v: "95%", l: "of traffic migrated across acquiring banks in 3 months", p: "result", c: "pp-migration", spark: [5,20,40,58,72,85,92,95] },
+    { v: "₹8 Cr", l: "projected annual savings identified from acquirer MDR analysis and routing", p: "result", c: "pp-routing", spark: [3,4,4,5,6,6,7,8] },
+    { v: "+4 pp", l: "travel payment success (~78% to ~82%), from SQL-led root cause analysis", p: "result", c: "pp-routing", spark: [2,2,3,3,4,5,5,6] },
+    { v: "₹15 Cr", l: "excess processing charges recovered through historical MDR reconciliation", p: "result", c: "pp-recon", spark: [1,3,4,6,8,10,13,15] },
+    { v: "95%+", l: "of card traffic migrated to dedicated MIDs in ~5 months", p: "result", c: "pp-migration", spark: [5,20,40,58,72,85,92,95] },
     { v: "53% / 40%", l: "faster go-live, Cards / NetBanking", p: "result", c: "pp-golive", spark: [9,8,8,7,6,5,5,4] },
-    { v: "360", l: "merchant go-lives in one bulk upload", p: "result", c: "pp-golive", spark: [1,1,1,2,2,3,6,9] }
+    { v: "360", l: "merchants per bulk configuration batch, replacing 25–30 min setups", p: "result", c: "pp-golive", spark: [1,1,1,2,2,3,6,9] }
   ],
 
   /* ---------- the payment lifecycle ---------- */
@@ -48,19 +48,19 @@ window.NJ = {
       terms: ["pa", "acquirer"], cases: ["pp-golive", "mid"] },
     { id: "integrate", n: "02", name: "Integration & go-live",
       what: "A bank or PSP is connected, tested end to end (UAT), and switched on for real traffic, usually in phases.",
-      mine: "5+ bank and PSP integrations where I owned requirements, UAT and go-live. A bulk configuration tool I specified put 360 merchants live in one upload.",
+      mine: "5 bank and PSP integrations where I owned requirements, UAT and go-live. I prototyped bulk configuration that set up 360 merchants per batch, replacing 25–30 minute manual setups.",
       terms: ["pg"], cases: ["pp-launches", "pp-golive"] },
     { id: "route", n: "03", name: "Authorisation & routing",
       what: "Each payment is sent to an acquirer, which asks the issuer to approve it. Which acquirer gets which payment decides both success and cost.",
-      mine: "Acquiring-bank allocation and routing across Cards and NetBanking for ₹500+ Cr TPV travel merchants: ₹8 Cr a year saved. RouteIQ is the general version, written as a PRD.",
+      mine: "Acquiring-bank allocation and routing across Cards and NetBanking for ₹500+ Cr TPV travel merchants: ₹8 Cr a year in projected savings identified. RouteIQ is the general version, written as a PRD.",
       terms: ["issuer", "mdr"], cases: ["pp-routing", "routeiq", "pp-migration"] },
     { id: "success", n: "04", name: "Success rate & failures",
       what: "Not every attempt goes through. Declines come from the customer, the bank or the plumbing, and each kind has a different fix.",
-      mine: "Weekly routing calls from SQL dashboards of success rates, bank traffic and error codes. A/B tested routes lifted travel payment success by 4 pp.",
+      mine: "Weekly routing calls from SQL dashboards of success rates, bank traffic and error codes. SQL-led root cause analysis and offer-mapping fixes lifted travel payment success from ~78% to ~82%; new routes were A/B tested on split traffic before scaling.",
       terms: ["sr", "tat"], cases: ["pp-routing", "upi"] },
     { id: "settle", n: "05", name: "Settlement & reconciliation",
       what: "The acquirer or aggregator pays the merchant, net of fees, on an agreed cycle. Reconciliation checks that what was sold is what arrived.",
-      mine: "₹15+ Cr recovered by tracing reconciliation mismatches with Finance and Recon. ReconOS does the same check for D2C brands, across gateways and couriers.",
+      mine: "₹15 Cr in excess processing charges recovered through historical MDR reconciliation and acquirer negotiations. ReconOS does the same check for D2C brands, across gateways and couriers.",
       terms: ["settlement", "tn", "gst"], cases: ["pp-recon", "reconos"] },
     { id: "recover", n: "06", name: "Disputes & recovery",
       what: "Overcharges, unsettled payments, refunds and chargebacks have to be found, proven and claimed back.",
@@ -132,76 +132,76 @@ window.NJ = {
     { id: "pp-routing", ref: "PP-01", seller: "phonepe", group: "phonepe", stages: ["route", "success"],
       name: "Acquiring-bank allocation and routing, Cards & NetBanking",
       short: "Routing & allocation", when: "Jul 2024 – Jun 2025",
-      amt: { v: "₹8 Cr", u: "saved a year", p: "result" }, sub: "+4 pp travel payment success",
+      amt: { v: "₹8 Cr", u: "projected savings a year", p: "result" }, sub: "+4 pp travel payment success",
       hook: "Which acquirer gets which payment decides both whether it goes through and what it costs.",
       summary: {
         problem: "Travel merchants including ixigo and MakeMyTrip push ₹500+ Cr of TPV through card and netbanking rails. A poor acquirer allocation costs fees on every payment and conversions on every failed one.",
-        did: "Optimised acquiring-bank allocation and payment routing across Cards and NetBanking. A/B tested routes with Growth, Engineering, Success and Testing, and made weekly routing calls from SQL dashboards of success rates, bank traffic and error codes.",
-        landed: "₹8 Cr saved a year, and a 4 pp lift in travel payment success."
+        did: "Optimised acquiring-bank allocation and payment routing across Cards and NetBanking. A/B tested routes on split traffic with Growth, Engineering, Success and Testing, made weekly routing calls from SQL dashboards of success rates, bank traffic and error codes, and traced travel payment failures in SQL down to offer-mapping fixes.",
+        landed: "₹8 Cr a year in projected savings identified, and travel payment success lifted from ~78% to ~82%."
       },
       metrics: [
-        { v: "₹8 Cr", l: "saved annually", p: "result" },
-        { v: "+4 pp", l: "travel payment success from A/B tested routes", p: "result" },
+        { v: "₹8 Cr", l: "projected annual savings identified", p: "result" },
+        { v: "+4 pp", l: "travel payment success, ~78% to ~82%, from SQL-led root cause analysis and offer-mapping fixes", p: "result" },
         { v: "₹500+ Cr", l: "TPV of the travel merchants I owned, incl. ixigo and MakeMyTrip", p: "result" },
         { v: "Weekly", l: "routing decisions from SQL dashboards", p: "result" }
       ],
       details: [["Role", "Senior Operations Analyst – Product & Payments"], ["Where", "PhonePe · Bengaluru"], ["Partners", "Growth, Engineering, Success, Testing"], ["Data", "As stated on my CV. No internal data shown."]] },
 
     { id: "pp-recon", ref: "PP-02", seller: "phonepe", group: "phonepe", stages: ["settle", "recover"],
-      name: "Historical reconciliation recovery",
+      name: "Historical MDR reconciliation recovery",
       short: "Recon recovery", when: "Jul 2024 – Jun 2025",
-      amt: { v: "₹15+ Cr", u: "recovered", p: "result" }, sub: "with Finance and Recon",
+      amt: { v: "₹15 Cr", u: "recovered", p: "result" }, sub: "excess processing charges",
       hook: "The expensive failures don't throw errors. They drift.",
       summary: {
         problem: "Mismatches between what was transacted and what settled don't raise an alarm. They sit in the books until someone traces them.",
-        did: "Traced historical reconciliation mismatches and coordinated settlement fixes with the Finance and Recon teams.",
-        landed: "₹15+ Cr recovered. It is also the reason ReconOS exists."
+        did: "Traced excess processing charges through historical MDR reconciliation and negotiated the recovery with acquiring banks.",
+        landed: "₹15 Cr recovered. It is also the reason ReconOS exists."
       },
-      metrics: [{ v: "₹15+ Cr", l: "recovered", p: "result" }],
-      details: [["Teams", "Finance, Recon"], ["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV."]] },
+      metrics: [{ v: "₹15 Cr", l: "excess processing charges recovered", p: "result" }],
+      details: [["Counterparties", "Acquiring banks"], ["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV."]] },
 
     { id: "pp-migration", ref: "PP-03", seller: "phonepe", group: "phonepe", stages: ["route", "integrate"],
-      name: "Traffic migration across acquiring banks",
+      name: "Card traffic migration to dedicated MIDs",
       short: "Bank migration", when: "Jul 2024 – Jun 2025",
-      amt: { v: "95%", u: "of traffic in 3 months", p: "result" }, sub: "across acquiring-bank partners",
+      amt: { v: "95%+", u: "of card traffic in ~5 months", p: "result" }, sub: "to dedicated MIDs across acquiring banks",
       hook: "A migration is won by phasing and monitoring, not by a launch date.",
       summary: {
         problem: "Moving payment traffic between acquiring banks puts merchant success rates at risk at every step.",
-        did: "Shifted traffic across acquiring-bank partners in phases, watching success rates as each tranche moved.",
-        landed: "95% of payment traffic migrated in three months, which made routing scalable."
+        did: "Moved card traffic to dedicated MIDs across acquiring-bank partners in phases, coordinating acquirers and internal teams and watching success rates as each tranche moved.",
+        landed: "95%+ of card traffic migrated to dedicated MIDs in about five months, which made routing scalable."
       },
-      metrics: [{ v: "95%", l: "of payment traffic migrated", p: "result" }, { v: "3 months", l: "end to end", p: "result" }],
+      metrics: [{ v: "95%+", l: "of card traffic migrated to dedicated MIDs", p: "result" }, { v: "~5 months", l: "end to end", p: "result" }],
       details: [["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV."]] },
 
     { id: "pp-golive", ref: "PP-04", seller: "phonepe", group: "phonepe", stages: ["onboard", "integrate"],
       name: "MID-to-live onboarding workflow and bulk configuration tool",
       short: "Go-live workflow", when: "Jun 2023 – Jun 2024",
-      amt: { v: "53%", u: "faster Cards go-live", p: "result" }, sub: "40% NetBanking · 360 go-lives in one upload",
+      amt: { v: "53%", u: "faster Cards go-live", p: "result" }, sub: "40% NetBanking · 360 merchants per bulk batch",
       hook: "Faster go-live is revenue that starts sooner.",
       summary: {
         problem: "Getting a merchant from MID to live involved many teams and slow handoffs, one merchant at a time.",
-        did: "Mapped MID-to-live onboarding as a 10-stage workflow with its handoffs across stakeholder teams, removed the friction points, and defined the requirements for a bulk configuration tool.",
-        landed: "Go-live turnaround cut by 53% for Cards and 40% for NetBanking, and 360 merchant go-lives in one upload."
+        did: "Mapped MID-to-live onboarding as a 10-stage workflow with its handoffs across stakeholder teams, removed the friction points, moved it onto Salesforce, and prototyped the bulk configuration logic that Engineering built into the production tool.",
+        landed: "Go-live turnaround cut by 53% for Cards and 40% for NetBanking, and 360 merchants configured per batch instead of 25–30 minutes each."
       },
       metrics: [
         { v: "53%", l: "cut in Cards go-live turnaround", p: "result" },
         { v: "40%", l: "cut in NetBanking go-live turnaround", p: "result" },
         { v: "10", l: "stages mapped, MID to live", p: "result" },
-        { v: "360", l: "merchant go-lives in one upload", p: "result" }
+        { v: "360", l: "merchants configured per bulk batch", p: "result" }
       ],
       details: [["Role", "Operations Analyst – Payments"], ["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV."]] },
 
     { id: "pp-launches", ref: "PP-05", seller: "phonepe", group: "phonepe", stages: ["network", "integrate"],
       name: "Card network launches and bank / PSP integrations",
       short: "Network launches", when: "Jun 2023 – Jun 2025",
-      amt: { v: "4", u: "network launches", p: "result" }, sub: "5+ bank and PSP integrations",
+      amt: { v: "4", u: "network launches", p: "result" }, sub: "5 bank and PSP integrations",
       hook: "CVV-less payments, PAR API, Visa Direct and MoneySend.",
       summary: {
         problem: "New card capabilities only work if the network, the banks and the PSPs go live together.",
-        did: "Coordinated go-live with the card networks for four launches, and owned requirements, UAT and go-live for 5+ bank and PSP integrations.",
-        landed: "CVV-less payments, PAR API, Visa Direct and MoneySend launched; 5+ integrations live."
+        did: "Coordinated go-live with the card networks for four launches, and owned requirements, UAT and go-live for 5 bank and PSP integrations.",
+        landed: "CVV-less payments, PAR API, Visa Direct and MoneySend launched; 5 integrations live."
       },
-      metrics: [{ v: "4", l: "launches: CVV-less, PAR API, Visa Direct, MoneySend", p: "result" }, { v: "5+", l: "bank and PSP integrations, requirements to go-live", p: "result" }],
+      metrics: [{ v: "4", l: "launches: CVV-less, PAR API, Visa Direct, MoneySend", p: "result" }, { v: "5", l: "bank and PSP integrations, requirements to go-live", p: "result" }],
       details: [["Where", "PhonePe · Bengaluru"], ["Data", "As stated on my CV."]] },
 
     /* ---- own payments builds ---- */
@@ -308,14 +308,14 @@ window.NJ = {
     { id: "h2h", ref: "BYD-01", seller: "cogent", group: "beyond", stages: [],
       name: "H2H: 0→1 career-prep product, pricing, growth and launch",
       short: "H2H at Cogent", when: "Aug 2025 – Jun 2026",
-      amt: { v: "~$110K", u: "in 2 months at 6x ROAS", p: "result" }, sub: "4.6× sign-ups",
+      amt: { v: "~$95K", u: "gross bookings in 2 months", p: "result" }, sub: "4.6× sign-ups",
       hook: "A pricing pivot and a launch, grown by fixing the funnel rather than adding budget.",
       summary: {
         problem: "US job seekers bought CV writers, LinkedIn optimisers and coaching separately and still got no callbacks. Pay after placement (an ISA) left revenue waiting on each customer's job search.",
         did: "Pivoted to upfront pricing after 60+ interviews, a payback analysis and 15+ rivals. Built a 5-metric LinkedIn score (0–100), packaged ~30 features into 3 tiers ($499 to $1,300), launched to 2 personas in 5 US states, and cut form drop-off from 72% to 45%.",
-        landed: "~$110K in 2 months at 6x ROAS; sign-ups up 4.6×; 8% of 1,500+ sign-ups paid; 22% of $499 buyers upgraded; 90% of 150+ orders on time."
+        landed: "~$95K gross bookings in 2 months; sign-ups up 4.6×; 120 of 1,580 sign-ups paid (~8%); 22% of $499 buyers upgraded; 90% of 130+ orders on time."
       },
-      metrics: [{ v: "~$110K", l: "in 2 months at 6x ROAS", p: "result" }, { v: "4.6×", l: "sign-ups: form drop-off 72% to 45%, 18% of drop-offs recovered via email", p: "result" }, { v: "8%", l: "of 1,500+ sign-ups converted to paid via a free résumé audit", p: "result" }, { v: "22%", l: "of $499 buyers upgraded across 3 tiers", p: "result" }, { v: "90%", l: "on-time delivery across 150+ orders", p: "result" }],
+      metrics: [{ v: "~$95K", l: "gross bookings in 2 months", p: "result" }, { v: "4.6×", l: "sign-ups: form drop-off 72% to 45%, 18% of drop-offs recovered via email", p: "result" }, { v: "~8%", l: "paid conversion (120 of 1,580 sign-ups) via a free résumé audit", p: "result" }, { v: "22%", l: "of $499 buyers upgraded across 3 tiers", p: "result" }, { v: "90%", l: "on-time delivery across 130+ orders", p: "result" }],
       details: [["Role", "Assistant Project Manager – Product Development"]] },
 
     { id: "perfora", ref: "BYD-02", seller: "mu", group: "beyond", stages: [],
@@ -358,12 +358,12 @@ window.NJ = {
     { id: "foundit", ref: "BYD-04", seller: "mu", group: "beyond", stages: [],
       name: "Found It: a retail venture run on a weekly P&L",
       short: "Found It", when: "Jul – Sep 2026",
-      amt: { v: "₹6.94 L", u: "revenue in 3 months", p: "result" }, sub: "10.1% EBT",
+      amt: { v: "₹6.94 L", u: "revenue in 3 months", p: "result" }, sub: "13.1% gross margin",
       hook: "Jaipur sourcing, Gurugram stalls, and a B2B channel nobody planned.",
       summary: {
         problem: "Build an ethnic and lifestyle retail venture from nothing with a Masters' Union team, and make it pay inside three months.",
         did: "Led sourcing, sales and people; ran it on a weekly P&L tracking landed costs; opened corporate gifting through cold outreach and catalogues.",
-        landed: "₹6.94 L revenue from real customers at 13.1% gross margin and 10.1% EBT. Gifting brought 62%."
+        landed: "₹6.94 L revenue from real customers at 13.1% gross margin. B2B gifting brought 62% (~₹4 L)."
       },
       metrics: [{ v: "62%", l: "of revenue from B2B gifting", p: "result" }, { v: "13.1%", l: "gross margin", p: "result" }],
       details: [["Team", "Masters' Union venture"]] },
@@ -438,8 +438,8 @@ window.NJ = {
         ["Orchestration across gateways", ["routeiq"]]
       ],
       hyp: [
-        { h: "Bulk onboarding for multi-outlet merchants", w: "A brand with hundreds of outlets is one contract and hundreds of configurations. The bulk configuration tool I specified put 360 merchants live in one upload." },
-        { h: "A migration playbook for acquirer processing", w: "Moving 95% of traffic across acquiring banks in three months came down to tranches and guardrails. The same discipline applies when a merchant's volume moves onto a new processing stack." },
+        { h: "Bulk onboarding for multi-outlet merchants", w: "A brand with hundreds of outlets is one contract and hundreds of configurations. The bulk configuration I prototyped set up 360 merchants per batch, replacing 25–30 minute manual setups." },
+        { h: "A migration playbook for acquirer processing", w: "Moving 95%+ of card traffic to dedicated MIDs in about five months came down to tranches and guardrails. The same discipline applies when a merchant's volume moves onto a new processing stack." },
         { h: "Network product launches as programs", w: "CVV-less, PAR, Visa Direct and MoneySend each needed the network, banks and PSPs live together. Issuing products add the issuer side to that same checklist." }
       ]
     },
@@ -461,7 +461,7 @@ window.NJ = {
       ],
       hyp: [
         { h: "Guardrails as a product surface", w: "Least-cost and predictive routing can each break something the other optimises. RouteIQ's four guardrails (cost, latency, complaints, wrong-route incidents) are a merchant-facing contract for what the router won't trade away." },
-        { h: "Integration programs that hit their go-live date", w: "300+ integrations means a constant queue of bank and PSP launches. I owned requirements, UAT and go-live for 5+ of them, and the 10-stage go-live map is a reusable template." },
+        { h: "Integration programs that hit their go-live date", w: "300+ integrations means a constant queue of bank and PSP launches. I owned requirements, UAT and go-live for 5 of them, and the 10-stage go-live map is a reusable template." },
         { h: "Recovered revenue, proven", w: "A 30% recovery claim gets stronger with a per-merchant ledger of which retries recovered what. That is the Claim vs Check discipline from ReconOS applied to routing." }
       ]
     },
@@ -481,7 +481,7 @@ window.NJ = {
         ["Onboarding at scale", ["mid"]]
       ],
       hyp: [
-        { h: "Reconciliation for split settlements", w: "Every split adds a party whose share can drift. The ₹15+ Cr recovery at PhonePe came from tracing exactly that kind of mismatch, and ReconOS already reads PayU exports (beta)." },
+        { h: "Reconciliation for split settlements", w: "Every split adds a party whose share can drift. The ₹15 Cr recovery at PhonePe came from tracing exactly that kind of mismatch, and ReconOS already reads PayU exports (beta)." },
         { h: "Token adoption on repeat checkout", w: "Having launched PAR API and CVV-less payments, I'd look at where tokenised repeat customers still fall back to full card entry, by issuer and network." },
         { h: "Success rate for high-ticket travel", w: "Travel merchants are where a 4 pp lift was worth most at PhonePe. Route-level A/B tests with Growth and Engineering are a method, not a one-off." }
       ]
@@ -523,7 +523,7 @@ window.NJ = {
         ["Checkout success rate", ["pp-routing", "routeiq"]]
       ],
       hyp: [
-        { h: "Merchant go-live for CRED pay", w: "Each CRED pay merchant is an integration with CRED and an aggregator. Owning requirements, UAT and go-live for 5+ bank and PSP integrations is that job." },
+        { h: "Merchant go-live for CRED pay", w: "Each CRED pay merchant is an integration with CRED and an aggregator. Owning requirements, UAT and go-live for 5 bank and PSP integrations is that job." },
         { h: "Success rate on UPI-on-credit by issuer", w: "A new rail fails in new ways. Weekly reads of success rate and error codes by bank, as I ran at PhonePe, find the issuer-specific breaks early." },
         { h: "Trust as a product metric", w: "My UPI study (211 users) found trust and usability drive adoption. For a members' product, a failed payment costs trust, not just a transaction." }
       ]
@@ -538,22 +538,22 @@ window.NJ = {
       body: "Co-launched 2 revenue-generating ventures (₹7.3 L combined) and a live AI product.", cases: ["foundit", "wowworld", "perfora", "prolectro"] },
     { id: "cogent", type: "Work", org: "Cogent Infotech", logo: "assets/logos/cogent.svg",
       title: "Assistant Project Manager – Product Development", when: "Aug 2025 – Jun 2026", where: "Remote", status: "Closed",
-      body: "Took H2H, an expert-led US career-prep program, from pay-after-placement to upfront pricing and launched it: ~$110K in 2 months at 6x ROAS, sign-ups up 4.6×, 90% of 150+ orders delivered on time.", cases: ["h2h"] },
+      body: "Took H2H, an expert-led US career-prep program, from pay-after-placement to upfront pricing and launched it: ~$95K gross bookings in 2 months, sign-ups up 4.6×, 90% of 130+ orders delivered on time.", cases: ["h2h"] },
     { id: "phonepe-sr", type: "Work", org: "PhonePe", logo: "assets/logos/phonepe.svg",
       title: "Senior Operations Analyst – Product & Payments", when: "Jul 2024 – Jun 2025", where: "Bengaluru", status: "Closed",
       body: "Owned integrations, routing and onboarding for ₹500+ Cr TPV travel merchants, including ixigo and MakeMyTrip.",
-      lines: [["₹8 Cr", "saved a year: acquiring-bank allocation and routing, Cards and NetBanking"], ["+4 pp", "travel payment success from A/B tested routes"], ["₹15+ Cr", "recovered through historical reconciliation"], ["95%", "of traffic migrated across acquiring banks in 3 months"], ["4", "launches: CVV-less, PAR API, Visa Direct, MoneySend"]],
+      lines: [["₹8 Cr", "projected annual savings identified: acquirer MDR analysis and routing, Cards and NetBanking"], ["+4 pp", "travel payment success (~78% to ~82%) from SQL-led root cause analysis"], ["₹15 Cr", "excess processing charges recovered through historical MDR reconciliation"], ["95%+", "of card traffic migrated to dedicated MIDs in ~5 months"], ["4", "launches: CVV-less, PAR API, Visa Direct, MoneySend"]],
       cases: ["pp-routing", "pp-recon", "pp-migration", "pp-launches"] },
     { id: "phonepe", type: "Work", org: "PhonePe", logo: "assets/logos/phonepe.svg",
       title: "Operations Analyst – Payments", when: "Jun 2023 – Jun 2024", where: "Bengaluru", status: "Closed",
       body: "Merchant onboarding, bank integrations and the go-live process.",
-      lines: [["53% / 40%", "faster go-live, Cards / NetBanking, from a 10-stage MID-to-live map"], ["360", "go-lives in one upload via a bulk configuration tool"], ["5+", "bank and PSP integrations: requirements, UAT, go-live"], ["Weekly", "routing decisions from SQL dashboards"]],
+      lines: [["53% / 40%", "faster go-live, Cards / NetBanking, from a 10-stage MID-to-live map"], ["360", "merchants per bulk configuration batch, replacing 25–30 min setups"], ["5", "bank and PSP integrations: requirements, UAT, go-live"], ["Weekly", "routing decisions from SQL dashboards"]],
       cases: ["pp-golive", "pp-launches"] },
     { id: "christ", type: "Education", org: "Christ University", logo: "assets/logos/christ.svg",
       title: "BBA (Hons), Finance · GPA 9.07/10", when: "2020 – 2023", where: "Bengaluru", status: "Closed",
       body: "Dissertation on UPI adoption (211 users). Head of the theatre club; Student Council, Cultural Society and HR Club.", cases: ["upi"] },
     { id: "school", type: "Education", org: "Saint Kabir Public School", logo: "assets/logos/school.svg",
-      title: "CBSE Class XII (Commerce) · 94.8%", when: "2018", where: "Chandigarh", status: "Closed",
+      title: "CBSE Class XII (Commerce) · 94.8%", when: "2020", where: "Chandigarh", status: "Closed",
       body: "Outclass Team President." }
   ],
 
@@ -566,7 +566,7 @@ window.NJ = {
     ["The expensive failures are quiet", "Money that drifts rather than disappears: reconciliation gaps, overcharged fees, a degraded route nobody noticed."],
     ["Metrics you can argue with", "A number with its source attached. Every figure here says whether it happened, was built, or is my assumption."],
     ["Say what not to build", "Non-goals and guardrails are part of the spec, not a footnote."],
-    ["Phase it, watch it", "95% of traffic moved in three months by moving it in tranches and watching success rates at each step."]
+    ["Phase it, watch it", "95%+ of card traffic moved to dedicated MIDs in about five months by moving it in tranches and watching success rates at each step."]
   ],
 
   roles: ["Payments product manager", "Program manager, payments / partnerships", "Payments operations (routing, onboarding, recon)", "Growth or strategy in payments"],

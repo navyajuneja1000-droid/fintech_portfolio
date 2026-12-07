@@ -206,8 +206,8 @@
       '<h1 class="h1">I make payments go through, settle right, and go live faster.</h1>' +
       '<p class="lede">Two years at PhonePe on routing, onboarding, integrations and reconciliation for ₹500+ Cr TPV travel merchants, including ixigo and MakeMyTrip. Then three payments builds of my own. Every number below says where it came from.</p>' +
       '<div class="row"><a class="btn pri" href="#/phonepe">See the PhonePe work ' + I.next + '</a><a class="btn" href="#/hire">' + I.send + ' Request an interview</a><a class="btn ghost" href="' + P.resume + '" download>' + I.file + " Résumé</a></div></div>" +
-      '<div class="panel balance"><div class="row" style="justify-content:space-between"><span class="eyebrow">Impact at PhonePe</span>' + statusChip("result") + '</div><div class="big">₹20+ Cr</div><p class="muted" style="font-size:13px">Savings and recoveries across two years, as stated on my CV.</p>' +
-      '<div class="split"><div><b>₹8 Cr</b><small>saved a year, routing</small></div><div><b>₹15+ Cr</b><small>recovered, reconciliation</small></div><div><b>₹500+ Cr</b><small>TPV of merchants I owned</small></div><div><b>+4 pp</b><small>travel payment success</small></div></div>' +
+      '<div class="panel balance"><div class="row" style="justify-content:space-between"><span class="eyebrow">Impact at PhonePe</span>' + statusChip("result") + '</div><div class="big">₹15 Cr</div><p class="muted" style="font-size:13px">Recovered through historical MDR reconciliation, plus ₹8 Cr a year in projected routing savings, as stated on my CV.</p>' +
+      '<div class="split"><div><b>₹8 Cr</b><small>projected a year, routing</small></div><div><b>₹15 Cr</b><small>recovered, MDR reconciliation</small></div><div><b>₹500+ Cr</b><small>TPV of merchants I owned</small></div><div><b>+4 pp</b><small>travel payment success</small></div></div>' +
       noteData() + "</div></section>" +
       fitStrip() +
       '<section aria-label="Headline results"><div class="kpis">' + D.kpis.map(function (k) {
@@ -225,7 +225,7 @@
     var pp = D.cases.filter(function (c) { return c.group === "phonepe"; });
     var sr = D.ledger.filter(function (l) { return l.org === "PhonePe"; });
     return '<section class="panel dhead" style="margin-bottom:16px"><div><span class="eyebrow">Jun 2023 – Jun 2025 · Bengaluru</span><h1>PhonePe: two years in the payment rails</h1><p class="hook">Operations Analyst – Payments, then Senior Operations Analyst – Product & Payments. I owned integrations, routing and onboarding for ₹500+ Cr TPV travel merchants, including ixigo and MakeMyTrip.</p><div class="meta">' +
-      D.stages.filter(function (s) { return pp.some(function (c) { return c.stages.indexOf(s.id) > -1; }); }).map(function (s) { return '<a class="tag" href="#/lifecycle/' + s.id + '">' + s.n + " " + esc(s.name) + "</a>"; }).join("") + '</div></div><div class="amtbox"><img src="assets/logos/phonepe.svg" alt="" width="48" height="48" style="margin-left:auto;border-radius:12px"><b>₹20+ Cr</b><small>impact, as stated on my CV</small></div></section>' +
+      D.stages.filter(function (s) { return pp.some(function (c) { return c.stages.indexOf(s.id) > -1; }); }).map(function (s) { return '<a class="tag" href="#/lifecycle/' + s.id + '">' + s.n + " " + esc(s.name) + "</a>"; }).join("") + '</div></div><div class="amtbox"><img src="assets/logos/phonepe.svg" alt="" width="48" height="48" style="margin-left:auto;border-radius:12px"><b>₹15 Cr</b><small>recovered, plus ₹8 Cr a year projected, as on my CV</small></div></section>' +
       '<div class="kpis">' + D.kpis.map(function (k) { return '<a class="panel kpi" href="#/case/' + k.c + '"><span class="kt">' + chip(k.p) + '</span><span class="kv">' + esc(k.v) + '</span><span class="kl">' + esc(k.l) + "</span></a>"; }).join("") + "</div>" +
       '<section class="panel" style="margin-bottom:16px">' + panelHead("Roles", "Promoted after one year.") + '<ol class="ledger">' + sr.map(ledgerRow).join("") + "</ol></section>" +
       '<section class="panel" style="margin-bottom:16px">' + panelHead("Settlement batches", "Five workstreams. Each opens to problem, what I did, and where it landed.") + pp.map(function (c) {
@@ -391,7 +391,7 @@
       n("g", "Gross sales / month (₹ L)", SET.g, 1) + n("ref", "Refunds (% of sales)", SET.ref, 0.1) + n("cm", "Contracted MDR (%)", SET.cm, 0.05) + n("am", "MDR actually charged (%)", SET.am, 0.05) + n("un", "Paid but never settled (% of sales)", SET.un, 0.05) +
       '<div class="numin"><label>GST on MDR</label><input value="18% (on the fee, not the sale)" disabled></div></div><div class="pb"><div class="row">' + termBtn("mdr") + termBtn("gst") + termBtn("settlement") + termBtn("tn") + "</div></div></section>" +
       '<section class="panel" aria-live="polite">' + panelHead("Settlement waterfall") + '<div class="wf" id="wf"></div><div class="out"><div class="hl"><b id="sVar">–</b><small>monthly variance vs contract</small></div><div class="hl"><b id="sYear">–</b><small>annualised leak</small></div></div>' +
-      '<div class="verdict">This is the check ReconOS automates per order and per payment method, and the kind of mismatch behind the ₹15+ Cr recovered at PhonePe (Result, as on my CV). <a href="#/case/reconos">Open ReconOS</a></div></section></div>';
+      '<div class="verdict">This is the check ReconOS automates per order and per payment method, and the kind of mismatch behind the ₹15 Cr recovered at PhonePe (Result, as on my CV). <a href="#/case/reconos">Open ReconOS</a></div></section></div>';
   }
   function updSettle() {
     if (!$("#wf")) return;
@@ -447,7 +447,7 @@
     return '<div style="margin-bottom:16px"><p class="eyebrow">Settlement report</p><h1 class="h1">Hire me: the report, and the request</h1><p class="lede" style="margin-top:6px">Everything you need to reach me, and a form that writes the email for you. Nothing is sent from this page; your email app opens with the message filled in.</p></div>' +
       '<div class="grid g2" style="align-items:start"><section class="panel report"><div class="rhead"><div><span class="eyebrow">Report NJ-2026 · payee</span><h2>Navya Juneja</h2><p class="muted" style="font-size:13.5px">' + esc(P.role) + "</p></div>" + statusChip("result") + '</div><div class="rlines">' +
       '<div class="rl"><span>Payments experience</span><b>PhonePe, Jun 2023 – Jun 2025</b></div>' +
-      '<div class="rl"><span>Impact at PhonePe</span><b>₹20+ Cr (as on CV)</b></div>' +
+      '<div class="rl"><span>Impact at PhonePe</span><b>₹15 Cr recovered + ₹8 Cr a year projected (as on CV)</b></div>' +
       '<div class="rl"><span>Roles</span><b>' + D.roles.map(esc).join("<br>") + "</b></div>" +
       '<div class="rl"><span>Location</span><b>' + esc(P.location) + "</b></div>" +
       '<div class="rl"><span>Email</span><b><a href="mailto:' + P.email + '">' + P.email + '</a> <button class="btn sm ghost" type="button" data-act="copy" data-v="' + P.email + '" aria-label="Copy email address">' + I.copy + "</button></b></div>" +
